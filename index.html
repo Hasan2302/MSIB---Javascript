@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas 1 - JavaScript</title>
+</head>
+<body>
+  <h2>Menghitung Luas Bangun Datar</h2>
+
+  <script>
+    function luasPersegiPanjang(panjang, lebar) {
+      return panjang * lebar;
+    }
+
+    function luasBujurSangkar(sisi) {
+      return sisi * sisi;
+    }
+
+    function luasSegitiga(alas, tinggi) {
+      return 0.5 * alas * tinggi;
+    }
+
+    let panjang = 10;
+    let lebar = 5;
+    let sisi = 6;
+    let alas = 8;
+    let tinggi = 4;
+
+    document.write("<h3>Persegi Panjang</h3>");
+    document.write("Rumus: Panjang × Lebar<br>");
+    document.write("Perhitungan: " + panjang + " × " + lebar + "<br>");
+    document.write("Hasil: " + luasPersegiPanjang(panjang, lebar) + "<br><hr>");
+
+    document.write("<h3>Bujur Sangkar</h3>");
+    document.write("Rumus: Sisi × Sisi<br>");
+    document.write("Perhitungan: " + sisi + " × " + sisi + "<br>");
+    document.write("Hasil: " + luasBujurSangkar(sisi) + "<br><hr>");
+
+    document.write("<h3>Segitiga</h3>");
+    document.write("Rumus: 1/2 × Alas × Tinggi<br>");
+    document.write("Perhitungan: 1/2 × " + alas + " × " + tinggi + "<br>");
+    document.write("Hasil: " + luasSegitiga(alas, tinggi) + "<br><hr>");
+  </script>
+</body>
+</html>
