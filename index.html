@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Manajemen Transportasi</title>
+  <link rel="stylesheet" href="">
+</head>
+<body>
+<header>🚖 Sistem Manajemen Transportasi</header>
+
+<div class="container">
+  <div class="cards">
+    <div class="card"><h2 id="totalKendaraan">0</h2><p>Total Kendaraan</p></div>
+    <div class="card"><h2 id="sedangDisewa">0</h2><p>Sedang Disewa</p></div>
+    <div class="card"><h2 id="tersedia">0</h2><p>Tersedia</p></div>
+    <div class="card"><h2 id="dikembalikan">0</h2><p>Dikembalikan</p></div>
+  </div>
+
+  <form id="formSewa">
+    <input type="text" id="nama" placeholder="Nama Pelanggan" required>
+    <input type="text" id="telepon" placeholder="Nomor Telepon" required>
+    <select id="kendaraan">
+      <option value="Avanza (Mobil)">Avanza (Mobil)</option>
+      <option value="NMax (Motor)">NMax (Motor)</option>
+      <option value="Bus Pariwisata">Bus Pariwisata</option>
+    </select>
+    <button type="submit">Tambah Transaksi</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama Pelanggan</th>
+        <th>Nomor Telepon</th>
+        <th>Kendaraan</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tabelPelanggan"></tbody>
+  </table>
+</div>
+
+<script>
+  class Pelanggan {
+    constructor(nama, telepon) {
+      this.nama = nama;
+      this.telepon = telepon;
+      this.kendaraanDisewa = null;
+      this.status = "Belum Sewa";
+    }
+    sewaKendaraan(kendaraan) {
+      this.kendaraanDisewa = kendaraan;
+      this.status = "Disewa";
+    }
+    kembalikan() {
+      this.status = "Dikembalikan";
+    }
+  }
+
+  class SistemTransportasi {
+    constructor(totalKendaraan) {
+      this.totalKendaraan = totalKendaraan;
+      this.pelangganList = [];
+    }
+    tambahPelanggan(pelanggan, kendaraan) {
+      pelanggan.sewaKendaraan(kendaraan);
+      this.pelangganList.push(pelanggan);
+      this.updateUI();
+    }
+    kembalikanKendaraan(index) {
+      this.pelangganList[index].kembalikan();
+      this.updateUI();
+    }
+    updateUI() {
+      const tbody = document.getElementById("tabelPelanggan");
+      tbody.innerHTML = "";
+      let no = 1, disewa = 0, dikembalikan = 0;
+
+      this.pelangganList.forEach((p, index) => {
+        if (p.status === "Disewa") disewa++;
+        if (p.status === "Dikembalikan") dikembalikan++;
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${no++}</td>
+            <td>${p.nama}</td>
+            <td>${p.telepon}</td>
+            <td>${p.kendaraanDisewa || "-"}</td>
+            <td><span class="status ${p.status === "Disewa" ? "disewa" : "dikembalikan"}">${p.status}</span></td>
+            <td>
+              ${p.status === "Disewa" ? `<button onclick="sistem.kembalikanKendaraan(${index})">Kembalikan</button>` : "-"}
+            </td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("totalKendaraan").innerText = this.totalKendaraan;
+      document.getElementById("sedangDisewa").innerText = disewa;
+      document.getElementById("dikembalikan").innerText = dikembalikan;
+      document.getElementById("tersedia").innerText = this.totalKendaraan - disewa;
+    }
+  }
+
+  const sistem = new SistemTransportasi(20);
+
+  document.getElementById("formSewa").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const nama = document.getElementById("nama").value;
+    const telepon = document.getElementById("telepon").value;
+    const kendaraan = document.getElementById("kendaraan").value;
+
+    const pelanggan = new Pelanggan(nama, telepon);
+    sistem.tambahPelanggan(pelanggan, kendaraan);
+
+    this.reset();
+  });
+
+  sistem.updateUI();
+</script>
+</body>
+</html>
