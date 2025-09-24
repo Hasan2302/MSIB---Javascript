@@ -6,7 +6,7 @@ body {
 
 .layout {
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 .sidebar {
@@ -39,8 +39,6 @@ body {
 .main {
     flex: 1;
     padding: 20px;
-    display: flex;
-    flex-direction: column;
 }
 
 .header {

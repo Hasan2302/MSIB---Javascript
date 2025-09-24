@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Management</title>
+  <title>Tugas 5 - Manajemen Produk</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,94 +18,95 @@
     </div>
     <div class="main">
       <div class="header">
-        <h1>Product List</h1>
-        <button id="addProductBtn" class="btn-primary">+ Add Product</button>
+        <h1>Daftar Produk</h1>
+        <button id="btnTambah" class="btn-primary">+ Tambah Produk</button>
       </div>
-      <table id="productTable">
+      <table id="tabelProduk">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Category</th>
-            <th>Stock</th>
-            <th>Actions</th>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Kategori</th>
+            <th>Stok</th>
+            <th>Aksi</th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
-      <div class="form-container" id="formContainer" style="display:none;">
-        <input type="text" id="name" placeholder="Product Name">
-        <input type="number" id="price" placeholder="Price">
-        <input type="text" id="category" placeholder="Category">
-        <input type="number" id="stock" placeholder="Stock">
-        <button id="saveProduct" class="btn-primary">Save</button>
+      <div class="form-container" id="formProduk" style="display:none;">
+        <input type="text" id="nama" placeholder="Nama Produk">
+        <input type="number" id="harga" placeholder="Harga">
+        <input type="text" id="kategori" placeholder="Kategori">
+        <input type="number" id="stok" placeholder="Stok">
+        <button id="btnSimpan" class="btn-primary">Simpan</button>
       </div>
     </div>
   </div>
 
   <script>
-    let products = [
-      { name: "ECCO MX M Men's", price: 110, category: "Shoes", stock: 120 },
-      { name: "Garmin Fenix Pro", price: 699, category: "Electronics", stock: 180 },
-      { name: "Logitech MX Master 3", price: 120, category: "Electronics", stock: 2 },
-      { name: "Leather Jacket", price: 88, category: "Jacket", stock: 0 },
-      { name: "Xbox Series X", price: 599, category: "Electronics", stock: 19 }
+    let produk = [
+      { nama: "ECCO MX M Men's", harga: 110, kategori: "Sepatu", stok: 120 },
+      { nama: "Garmin Fenix Pro", harga: 699, kategori: "Elektronik", stok: 180 },
+      { nama: "Logitech MX Master 3", harga: 120, kategori: "Elektronik", stok: 2 },
+      { nama: "Leather Jacket", harga: 88, kategori: "Jaket", stok: 0 },
+      { nama: "Xbox Series X", harga: 599, kategori: "Elektronik", stok: 19 }
     ]
 
-    const tableBody = document.querySelector("#productTable tbody")
-    const addBtn = document.getElementById("addProductBtn")
-    const formContainer = document.getElementById("formContainer")
-    const saveBtn = document.getElementById("saveProduct")
+    const tabelBody = document.querySelector("#tabelProduk tbody")
+    const btnTambah = document.getElementById("btnTambah")
+    const formProduk = document.getElementById("formProduk")
+    const btnSimpan = document.getElementById("btnSimpan")
 
-    function renderProducts() {
-      tableBody.innerHTML = ""
-      products.forEach((p, index) => {
-        const { name, price, category, stock } = p
-        const row = document.createElement("tr")
+    function tampilkanProduk() {
+      tabelBody.innerHTML = ""
+      produk.forEach(function(p, index) {
+        const { nama, harga, kategori, stok } = p
+        let row = document.createElement("tr")
         row.innerHTML = `
-          <td>${name}</td>
-          <td>$${price}</td>
-          <td>${category}</td>
-          <td>${stock}</td>
+          <td>${nama}</td>
+          <td>Rp ${harga}</td>
+          <td>${kategori}</td>
+          <td>${stok}</td>
           <td class="actions">
-            <button class="btn-danger" onclick="deleteProduct(${index})">Delete</button>
+            <button class="btn-danger" onclick="hapusProduk(${index})">Hapus</button>
           </td>
         `
-        tableBody.appendChild(row)
+        tabelBody.appendChild(row)
       })
     }
 
-    function addProduct(...args) {
-      const [name, price, category, stock] = args
-      products = [...products, { name, price: Number(price), category, stock: Number(stock) }]
-      renderProducts()
+    function tambahProduk(...data) {
+      let [nama, harga, kategori, stok] = data
+      produk = [...produk, { nama, harga: Number(harga), kategori, stok: Number(stok) }]
+      tampilkanProduk()
     }
 
-    function deleteProduct(index) {
-      products = products.filter((_, i) => i !== index)
-      renderProducts()
+    function hapusProduk(index) {
+      produk = produk.filter(function(_, i) { return i !== index })
+      tampilkanProduk()
     }
 
-    addBtn.addEventListener("click", () => {
-      formContainer.style.display = formContainer.style.display === "none" ? "block" : "none"
+    btnTambah.addEventListener("click", function() {
+      formProduk.style.display = formProduk.style.display === "none" ? "block" : "none"
     })
 
-    saveBtn.addEventListener("click", () => {
-      const name = document.getElementById("name").value
-      const price = document.getElementById("price").value
-      const category = document.getElementById("category").value
-      const stock = document.getElementById("stock").value
-      if (name && price && category && stock) {
-        addProduct(name, price, category, stock)
-        formContainer.style.display = "none"
-        document.getElementById("name").value = ""
-        document.getElementById("price").value = ""
-        document.getElementById("category").value = ""
-        document.getElementById("stock").value = ""
+    btnSimpan.addEventListener("click", function() {
+      let nama = document.getElementById("nama").value
+      let harga = document.getElementById("harga").value
+      let kategori = document.getElementById("kategori").value
+      let stok = document.getElementById("stok").value
+
+      if (nama && harga && kategori && stok) {
+        tambahProduk(nama, harga, kategori, stok)
+        formProduk.style.display = "none"
+        document.getElementById("nama").value = ""
+        document.getElementById("harga").value = ""
+        document.getElementById("kategori").value = ""
+        document.getElementById("stok").value = ""
       }
     })
 
-    renderProducts()
+    tampilkanProduk()
   </script>
 </body>
 </html>
